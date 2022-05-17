@@ -14,12 +14,12 @@ class CreateAddressesTable extends Migration
     public function up()
     {
         Schema::create('addresses', function (Blueprint $table) {
-            $table->integer('id')->primary();
-            $table->string('street')->nullable();
-            $table->string('number', 20)->nullable();
-            $table->string('zip_code')->nullable();
-            $table->string('city')->nullable();
-            $table->string('country')->nullable();
+            $table->integer('id', true);
+            $table->string('street');
+            $table->string('number', 20);
+            $table->string('zip_code');
+            $table->string('city');
+            $table->string('country');
         });
     }
 

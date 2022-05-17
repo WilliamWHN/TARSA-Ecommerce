@@ -14,11 +14,11 @@ class CreateOrderStatusTable extends Migration
     public function up()
     {
         Schema::create('order_status', function (Blueprint $table) {
-            $table->integer('id')->primary();
+            $table->integer('id', true);
             $table->integer('status_id')->index('fk_Status_has_Orders_Status1_idx');
             $table->integer('order_id')->index('fk_Status_has_Orders_Orders1_idx');
-            $table->dateTime('start_date')->nullable();
-            $table->dateTime('end_date')->nullable();
+            $table->dateTime('start_date');
+            $table->dateTime('end_date');
         });
     }
 
