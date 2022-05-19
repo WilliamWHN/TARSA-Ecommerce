@@ -25,6 +25,16 @@
                 <x-input id="lastname" class="block mt-1 w-full" type="text" name="lastname" :value="old('lastname')" required autofocus />
             </div>
 
+            <!-- User Type -->
+            <div class="mt-4">
+                <x-label for="type" :value="__('Role')" />
+
+                <select id="type" class="block mt-1 w-full" name="type" required autofocus>
+                    <option value="particulier">{{__('auth.particular')}}</option>
+                    <option value="entreprise">{{__('auth.entreprise')}}</option>
+                </select>
+            </div>
+
             <!-- Email Address -->
             <div class="mt-4">
                 <x-label for="email" :value="__('Email')" />
