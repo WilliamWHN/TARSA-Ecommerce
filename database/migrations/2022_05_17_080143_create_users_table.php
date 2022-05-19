@@ -20,6 +20,7 @@ class CreateUsersTable extends Migration
             $table->string('email')->unique('email_UNIQUE');
             $table->string('password');
             $table->enum('type', ['particulier', 'entreprise', 'administrateur']);
+            $table->rememberToken();
         });
     }
 
