@@ -1,4 +1,4 @@
-<div class="relative z-10" x-cloak x-show="open" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+<div class="relative z-10" x-show="open" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
     <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
 
     <div class="fixed inset-0 overflow-hidden">

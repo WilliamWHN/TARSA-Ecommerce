@@ -15,11 +15,13 @@
 
         <!-- Scripts -->
         <script src="{{ asset('js/app.js') }}" defer></script>
+        @livewireStyles
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
             @include('components.flash-message')
             @include('layouts.navigation')
+            @livewireScripts
 
             <!-- Page Heading -->
             <header class="bg-white shadow">

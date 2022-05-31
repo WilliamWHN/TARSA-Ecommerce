@@ -1,0 +1,93 @@
+<div class="hidden sm:flex sm:items-center sm:ml-6">
+    <!-- Cart Icon-->
+    <button wire:click="toggleShow" class="hover:cursor-pointer">
+        <i class="fa fa-cart-shopping"></i>
+    </button>
+    <?php if($show): ?>
+    <div class="relative z-10" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+
+        <div class="fixed inset-0 overflow-hidden">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10" @click.outside="$wire.toggleShow()">
+                    <div class="pointer-events-auto w-screen max-w-md">
+                        <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
+                            <div class="flex-1 overflow-y-auto py-6 px-4 sm:px-6">
+                                <div class="flex items-start justify-between">
+                                    <h2 class="text-lg font-medium text-gray-900" id="slide-over-title"><?php echo e(__('pages.cart')); ?></h2>
+                                    <div class="ml-3 flex h-7 items-center">
+                                        <button type="button" wire:click="toggleShow" class="-m-2 p-2 text-gray-400 hover:text-gray-500">
+                                            <span  class="sr-only">Close panel</span>
+                                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <?php $total = 0 ?>
+                                <?php if(session('cart')): ?>
+                                    <?php $__currentLoopData = session('cart'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $id => $details): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                        <?php $total += $details['price'] * $details['quantity'] ?>
+                                        <div class="mt-8">
+                                            <div class="flow-root">
+                                                <ul role="list" class="-my-6 divide-y divide-gray-200">
+                                                    <li class="flex py-6">
+                                                        <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                                                            <img src="https://tailwindui.com/img/ecommerce-images/shopping-cart-page-04-product-01.jpg" alt="Salmon orange fabric pouch with match zipper, gray zipper pull, and adjustable hip belt." class="h-full w-full object-cover object-center">
+                                                        </div>
+
+                                                        <div class="ml-4 flex flex-1 flex-col">
+                                                            <div>
+                                                                <div class="flex justify-between text-base font-medium text-gray-900">
+                                                                    <h3>
+                                                                        <a href="#"><?php echo e($details['name']); ?></a>
+                                                                    </h3>
+                                                                    <p class="ml-4"><?php echo e($details['price'] * $details['quantity']); ?>.-</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex flex-1 items-end justify-between text-sm">
+                                                                <p class="text-gray-500"><?php echo e(__('cart.quantity')); ?></p>
+                                                                <div class="flex">
+                                                                    <button wire:click="decrementQuantity(<?php echo e($id); ?>)"><i class="fa fa-minus-square"></i></button>
+                                                                    <p class="text-gray-500 pl-3 pr-3"><?php echo e($details['quantity']); ?></p>
+                                                                    <button wire:click="incrementQuantity(<?php echo e($id); ?>)"><i class="fa fa-plus-square"></i></button>
+                                                                </div>
+
+                                                                <button x-data="{trashOpen: false}" wire:click="delete(<?php echo e($id); ?>)" class="flex hover:cursor-pointer mb-1"  @mouseover.away = "trashOpen = false">
+                                                                    <i class="fa fa-trash-can"  @mouseover="trashOpen = true" :class="{'hidden': trashOpen}"></i>
+                                                                    <i class="fa fa-trash-arrow-up" :class="{'hidden': !trashOpen}"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="border-t border-gray-200 py-6 px-4 sm:px-6">
+                                <div class="flex justify-between text-base font-medium text-gray-900">
+                                    <p> <?php echo e(__('cart.total')); ?></p>
+                                    <p><?php echo e($total); ?>.-</p>
+                                </div>
+                                <div class="mt-6">
+                                    <a href="#" class="flex items-center justify-center rounded-md border border-transparent bg-black px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700"> <?php echo e(__('cart.checkout')); ?></a>
+                                </div>
+                                <div class="mt-6 flex justify-center text-center text-sm text-gray-500">
+                                    <p>
+                                        or <button type="button" class="font-medium  hover:text-indigo-500"  wire:click="toggleShow">
+                                        <?php echo e(__('cart.continue')); ?><span aria-hidden="true"> &rarr;</span></button>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+</div>
+<?php /**PATH C:\TARSA-Ecommerce\resources\views/livewire/cart.blade.php ENDPATH**/ ?>

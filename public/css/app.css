@@ -11442,6 +11442,9 @@ select {
 .pt-1 {
   padding-top: 0.25rem;
 }
+.pr-3 {
+  padding-right: 0.75rem;
+}
 .text-center {
   text-align: center;
 }

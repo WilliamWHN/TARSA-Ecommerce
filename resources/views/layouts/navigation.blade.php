@@ -74,14 +74,8 @@
                 </a>
             </div>
             @endif
-            <div x-data="{ open: false }" class="hidden sm:flex sm:items-center sm:ml-6" >
-                <!-- Cart Icon-->
-                <div @click="open =! open" class="hover:cursor-pointer">
-                    <i class="fa fa-cart-shopping"></i>
-                </div>
-                <x-cart></x-cart>
-            </div>
-            </div>
+            <livewire:cart  />
+
 
             <!-- Hamburger -->
             <div class="-mr-2 flex items-center sm:hidden">
