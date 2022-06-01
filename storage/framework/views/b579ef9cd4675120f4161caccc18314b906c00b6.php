@@ -202,15 +202,15 @@
             <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('cart', [])->html();
-} elseif ($_instance->childHasBeenRendered('oeFazBt')) {
-    $componentId = $_instance->getRenderedChildComponentId('oeFazBt');
-    $componentTag = $_instance->getRenderedChildComponentTagName('oeFazBt');
+} elseif ($_instance->childHasBeenRendered('1ijGWTi')) {
+    $componentId = $_instance->getRenderedChildComponentId('1ijGWTi');
+    $componentTag = $_instance->getRenderedChildComponentTagName('1ijGWTi');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('oeFazBt');
+    $_instance->preserveRenderedChild('1ijGWTi');
 } else {
     $response = \Livewire\Livewire::mount('cart', []);
     $html = $response->html();
-    $_instance->logRenderedChild('oeFazBt', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('1ijGWTi', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?>
