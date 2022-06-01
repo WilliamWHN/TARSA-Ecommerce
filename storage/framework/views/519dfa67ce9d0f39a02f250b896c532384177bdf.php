@@ -1,9 +1,8 @@
-<div class="relative" x-data="{ isOpen: false}" k>
+<div class="relative" x-data="{ isOpen: false}" x-cloak>
     <button @click="isOpen = !isOpen" @keydown.escape="isOpen = false" class="flex items-center">
         <i class="fa fa-globe ml-2"></i>
     </button>
         <ul x-show="isOpen"
-           
             @click.away="isOpen = false"
             class="absolute font-normal bg-white shadow overflow-hidden rounded w-48 border mt-2 py-1 right-0 z-20">
             <?php $__currentLoopData = LaravelLocalization::getSupportedLocales(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $localeCode => $properties): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
