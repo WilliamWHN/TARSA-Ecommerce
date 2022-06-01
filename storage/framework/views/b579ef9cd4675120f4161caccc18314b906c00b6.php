@@ -118,7 +118,20 @@
             <div class="hidden sm:flex sm:items-center sm:ml-6 hover:cursor-pointer">
                 <?php echo e(Config::get('app.locale')); ?>
 
-                <i class="fa fa-globe ml-2"></i>
+                <?php if (isset($component)) { $__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4 = $component; } ?>
+<?php $component = $__env->getContainer()->make(Illuminate\View\AnonymousComponent::class, ['view' => 'components.nav-locale','data' => []] + (isset($attributes) ? (array) $attributes->getIterator() : [])); ?>
+<?php $component->withName('nav-locale'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $constructor = (new ReflectionClass(Illuminate\View\AnonymousComponent::class))->getConstructor()): ?>
+<?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?> <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4)): ?>
+<?php $component = $__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4; ?>
+<?php unset($__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4); ?>
+<?php endif; ?>
             </div>
             <!-- Settings Dropdown -->
             <?php if(Auth::check()): ?>
@@ -189,15 +202,15 @@
             <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('cart', [])->html();
-} elseif ($_instance->childHasBeenRendered('3v6eGcE')) {
-    $componentId = $_instance->getRenderedChildComponentId('3v6eGcE');
-    $componentTag = $_instance->getRenderedChildComponentTagName('3v6eGcE');
+} elseif ($_instance->childHasBeenRendered('oeFazBt')) {
+    $componentId = $_instance->getRenderedChildComponentId('oeFazBt');
+    $componentTag = $_instance->getRenderedChildComponentTagName('oeFazBt');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('3v6eGcE');
+    $_instance->preserveRenderedChild('oeFazBt');
 } else {
     $response = \Livewire\Livewire::mount('cart', []);
     $html = $response->html();
-    $_instance->logRenderedChild('3v6eGcE', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('oeFazBt', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?>

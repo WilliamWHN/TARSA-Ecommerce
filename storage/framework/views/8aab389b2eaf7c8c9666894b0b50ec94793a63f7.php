@@ -18,7 +18,7 @@
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="flex justify-between flex-col lg:flex-row">
                 <?php $__currentLoopData = $categories; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <a href="/categories/<?php echo e($category->id); ?>" class="flex text-blue-400 underline mt-2"><?php echo e($category->name); ?></a>
+                    <a href="<?php echo e(route('categories.show', [$category->id])); ?>" class="flex text-blue-400 underline mt-2"><?php echo e($category->name); ?></a>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
             </div>
         </div>

@@ -33,7 +33,7 @@
             <!-- Language Settings -->
             <div class="hidden sm:flex sm:items-center sm:ml-6 hover:cursor-pointer">
                 {{ Config::get('app.locale') }}
-                <i class="fa fa-globe ml-2"></i>
+                <x-nav-locale></x-nav-locale>
             </div>
             <!-- Settings Dropdown -->
             @if(Auth::check())
