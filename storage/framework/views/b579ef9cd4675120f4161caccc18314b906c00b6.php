@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
+<nav x-data="{ open: false }" x-cloak class="bg-white border-b border-gray-100">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -202,15 +202,15 @@
             <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('cart', [])->html();
-} elseif ($_instance->childHasBeenRendered('1ijGWTi')) {
-    $componentId = $_instance->getRenderedChildComponentId('1ijGWTi');
-    $componentTag = $_instance->getRenderedChildComponentTagName('1ijGWTi');
+} elseif ($_instance->childHasBeenRendered('WvAuCYM')) {
+    $componentId = $_instance->getRenderedChildComponentId('WvAuCYM');
+    $componentTag = $_instance->getRenderedChildComponentTagName('WvAuCYM');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('1ijGWTi');
+    $_instance->preserveRenderedChild('WvAuCYM');
 } else {
     $response = \Livewire\Livewire::mount('cart', []);
     $html = $response->html();
-    $_instance->logRenderedChild('1ijGWTi', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('WvAuCYM', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?>
