@@ -13,9 +13,12 @@ return [
     |
     */
 
+    'problem' => 'Something went wrong, try again !',
     'failed' => 'These credentials do not match our records.',
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'email.unique' => 'Sorry, we already have someone registered with this email.',
+    'password.confirmed' => 'Passwords do not match.',
     'particular' => 'Particular',
     'entreprise' => 'Entreprise'
 

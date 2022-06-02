@@ -32,4 +32,9 @@ class Product extends Model
 		return $this->belongsToMany(Order::class)
 					->withPivot('id', 'quantity');
 	}
+
+	public function images()
+    {
+        return $this->hasMany(Image::class);
+    }
 }

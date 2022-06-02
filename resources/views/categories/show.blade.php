@@ -12,7 +12,7 @@
                 <!-- card -->
                 <a href="{{route('products.show', [$product->id])}}" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
                     <!-- img -->
-                    <img class="aspect-video  object-cover object-center" src="https://images.pexels.com/photos/3311574/pexels-photo-3311574.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" />
+                    <img class="aspect-video  object-cover object-center" src="{{ Storage::disk('s3')->temporaryUrl("/images/products/108/3.png", '+2 minutes') }}" />
                     <!-- text information -->
                     <div class="p-4">
                         <small class="text-blue-400 text-xs">{{$product->category->name}}</small>

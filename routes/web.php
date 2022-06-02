@@ -37,12 +37,13 @@ Route::group(
     })->name('others');
 
 
+    Route::resource('products', 'App\Http\Controllers\ProductController')->register();
     Route::resource('addresses', 'App\Http\Controllers\AddressController')->register();
     Route::resource('categories', 'App\Http\Controllers\CategoryController')->register();
     Route::resource('orders', 'App\Http\Controllers\OrderController')->register();
-    Route::resource('products', 'App\Http\Controllers\ProductController')->register();
     Route::resource('statuses', 'App\Http\Controllers\StatusController')->register();
     Route::resource('users', 'App\Http\Controllers\Auth\RegisteredUserController')->register();
+    Route::resource('addresses', 'App\Http\Controllers\AddressController')->register();
 
     Route::get('products/add-to-cart/{id}', 'App\Http\Controllers\ProductController@addToCart')->name('products.add-to-cart');
 

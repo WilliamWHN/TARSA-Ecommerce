@@ -13,9 +13,10 @@ return [
     |
     */
 
-    'failed' => 'Mauvaise combinaison. Essayez à nouveau',
-    'password' => 'The provided password is incorrect.',
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'problem' => 'Un problème est survenu, veuillez essayer à nouveau !',
+    'failed'   => 'Ces identifiants ne correspondent pas à nos enregistrements.',
+    'password' => 'Le mot de passe fourni est incorrect.',
+    'throttle' => 'Tentatives de connexion trop nombreuses. Veuillez essayer de nouveau dans :seconds secondes.',
     'particular' => 'Particulier',
     'entreprise' => 'Entreprise'
 

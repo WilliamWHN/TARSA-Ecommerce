@@ -7,4 +7,5 @@ return [
     'remove' => 'Remove',
     'french' => 'French',
     'english' => 'English',
+    'send' => 'Send',
 ];
