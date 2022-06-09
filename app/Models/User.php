@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends Authenticatable
 {
 
+    use SoftDeletes;
     use \Illuminate\Notifications\Notifiable;
 
 	public $timestamps = false;
@@ -34,4 +36,13 @@ class User extends Authenticatable
 	{
 		return $this->hasMany(Order::class);
 	}
+
+    public function scopeSearch($query, $val)
+    {
+        return $query
+            ->where('firstname', 'like', '%'.$val.'%')
+            ->Orwhere('lastname', 'like', '%'.$val.'%')
+            ->Orwhere('email', 'like', '%'.$val.'%')
+            ->Orwhere('type', 'like', '%'.$val.'%');
+    }
 }

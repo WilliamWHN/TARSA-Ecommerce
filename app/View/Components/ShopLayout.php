@@ -3,9 +3,12 @@
 namespace App\View\Components;
 
 use Illuminate\View\Component;
+use App\Models\Category;
 
-class AdminLayout extends Component
+class ShopLayout extends Component
 {
+    public $categories;
+
     /**
      * Get the view / contents that represents the component.
      *
@@ -13,6 +16,7 @@ class AdminLayout extends Component
      */
     public function render()
     {
-        return view('layouts.admin');
+        $this->categories = Category::all();
+        return view('layouts.shop');
     }
 }

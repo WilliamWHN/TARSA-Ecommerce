@@ -4,11 +4,53 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Category;
 
 class CategoryController extends Controller
 {
+    public function index()
+    {
+        return view('categories.index');
+    }
+
+
     public function show($id){
-        $products = Product::where('category_id', $id)->get();
+        $products = Product::where('category_id', $id)->paginate(12);
         return view('categories.show')->with('products', $products);
+    }
+
+    public function edit($id)
+    {
+        $category = Category::find($id);
+        return view('categories.edit')->with('category', $category);
+    }
+
+    public function destroy($id)
+    {
+        Category::find($id)->delete();
+        return redirect()->back()->with('success', 'Category successfully deleted');
+    }
+
+    public function update(Request $request)
+    {
+        $category = Category::find($request->id);
+        $category->title = $request->name;
+        $category->description = $request->description;
+        $category->save();
+
+        return redirect()->route('categories.index')->with('success', 'Category successfully modified');
+    }
+
+    public function create(){
+        return view('categories.create');
+    }
+
+    public function store(Request $request){
+        $category = new Category();
+        $category->title = $request->name;
+        $category->description = $request->description;
+        $category->save();
+
+        return redirect()->back()->with('success', 'Category successfully added');
     }
 }

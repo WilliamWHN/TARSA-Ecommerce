@@ -11,22 +11,62 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    function index(){
-        $categories = Category::all();
-        return view('products.index')->with('categories', $categories);
+    public function index()
+    {
+        return view('products.index');
     }
 
-    function show($id){
+    public function shop()
+    {
+        $products = Product::orderBy('id', 'DESC')->has('category')->limit(9)->get();
+        return view('shop')->with('products', $products);
+    }
+
+    public function show($id)
+    {
         $product = Product::find($id);
-        return view('products.show')->with('product', $product);
+        $products = Product::where('category_id', '=', $product->category_id)->inRandomOrder()->limit(4)->get();
+        return view('products.show')->with([
+            'product' => $product,
+            'products' => $products
+        ]);
     }
 
-    public function create(){
+    public function create()
+    {
         $categories = Category::all();
         return view('products.create')->with('categories', $categories);
     }
 
-    public function store(Request $request){
+    public function destroy($id)
+    {
+        Product::find($id)->delete();;
+        return redirect()->back()->with('success', 'Product successfully deleted');
+    }
+
+    public function edit($id)
+    {
+        $categories = Category::all();
+        $product = Product::find($id);
+        return view('products.edit', compact('categories', 'product'));
+    }
+
+    public function update(Request $request)
+    {
+        $product = Product::find($request->id);
+        $product->name = $request->name;
+        $product->description = $request->description;
+        $product->price = $request->price;
+        $product->stock = $request->stock;
+        $product->category_id = $request->category_id;
+        $product->save();
+
+        return redirect()->back()->with('success', 'Product successfully modified');
+
+    }
+
+    public function store(Request $request)
+    {
 
         //new product
         $product = new Product();
@@ -47,6 +87,8 @@ class ProductController extends Controller
             $image->product_id = $product->id;
             $image->save();
         }
+
+        return redirect()->back()->with('success', 'Product created successfully!');
     }
 
     public function addToCart($id)
@@ -63,7 +105,7 @@ class ProductController extends Controller
                     "name" => $product->name,
                     "quantity" => 1,
                     "price" => $product->price,
-                    "photo" => $product->description
+                    "url" => $product->images()->first()->url
                 ]
             ];
             session()->put('cart', $cart);

@@ -37,4 +37,16 @@ class Product extends Model
     {
         return $this->hasMany(Image::class);
     }
+
+    public function scopeSearch($query, $val)
+    {
+        return $query
+            ->where('products.name', 'like', '%'.$val.'%')
+            ->Orwhere('products.description', 'like', '%'.$val.'%')
+            ->Orwhere('stock', 'like', '%'.$val.'%')
+            ->Orwhere('price', 'like', '%'.$val.'%')
+            ->orWhereHas('category', function($q) use ($val){
+                $q->where('title', 'like', '%' . $val . '%');
+            });
+    }
 }
