@@ -7,4 +7,6 @@ return [
     'others' => 'Otros',
     'contact' => 'Contactar con ',
     'cart' => "Resumen del carrito",
+    'create.product' => "Añadir un producto",
+    'create.category' => "Añadir una categoría",
 ];

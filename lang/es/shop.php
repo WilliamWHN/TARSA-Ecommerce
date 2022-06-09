@@ -13,4 +13,5 @@
 
 return [
     'by_category'    => 'Par catégorie',
+    'new_products' => 'Nuevo',
 ];
