@@ -21,6 +21,11 @@ class FakeProducts extends Seeder
                 'stock' => rand(1,100),
                 'price' => rand(1000, 10000)
             ]);
+
+            DB::table('images')->insert([
+                'url' => '/images/products/1/0.jpg',
+                'product_id' => $index
+            ]);
         }
 
     }
