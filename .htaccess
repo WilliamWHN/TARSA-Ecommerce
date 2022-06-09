@@ -1,8 +1,7 @@
 # ensure https
 RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteCond %{HTTP:X-Forwarded-Proto} !https
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 <filesMatch ".(ico|jpg|jpeg|png|gif)$">
  Header set Cache-Control "max-age=2592000, public"
