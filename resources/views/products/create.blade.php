@@ -1,13 +1,13 @@
-<x-guest-layout>
-    <x-auth-card>
-        <x-slot name="logo">
-            <a href="/">
-                <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-            </a>
-        </x-slot>
+<x-admin-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Create
+        </h2>
+    </x-slot>
         <!-- Validation Errors -->
         <x-auth-validation-errors class="mb-4" :errors="$errors" />
-
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data">
             @csrf
             <!-- Product Name -->
@@ -27,11 +27,11 @@
 
             <!-- Category -->
             <div class="mt-4">
-                <x-label for="type" :value="__('Role')" />
+                <x-label for="type" :value="__('Category')" />
 
                 <select id="category_id" class="block mt-1 w-full rounded-md shadow-sm border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" name="category_id" required autofocus>
                     @foreach($categories as $category)
-                    <option value="{{$category->id}}">{{$category->name}}</option>
+                    <option value="{{$category->id}}">{{$category->title}}</option>
                     @endforeach
                 </select>
             </div>
@@ -70,5 +70,6 @@
                 </x-button>
             </div>
         </form>
-    </x-auth-card>
-</x-guest-layout>
+        </div>
+    </div>
+</x-admin-layout>

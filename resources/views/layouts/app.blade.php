@@ -15,10 +15,11 @@
 
         <!-- Scripts -->
         <script src="{{ asset('js/app.js') }}" defer></script>
+        <script src="{{ asset('js/jquery.slim.js') }}"></script>
         @livewireStyles
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
+        <div class="flex flex-col min-h-screen bg-blue-100">
             @include('components.flash-message')
             @include('layouts.navigation')
             @livewireScripts
@@ -31,9 +32,10 @@
             </header>
 
             <!-- Page Content -->
-            <main>
+            <main class="grow">
                 {{ $slot }}
             </main>
+            @include('components.footer')
         </div>
     </body>
 </html>

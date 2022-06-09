@@ -15,7 +15,7 @@
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                         {{ __('pages.home') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('products.index')" :active="request()->routeIs('products.index')">
+                    <x-nav-link :href="route('shop')" :active="request()->routeIs('products.index')">
                         {{ __('pages.shop') }}
                     </x-nav-link>
                     <x-nav-link :href="route('about')" :active="request()->routeIs('about')">
@@ -24,9 +24,11 @@
                     <x-nav-link :href="route('others')" :active="request()->routeIs('others')">
                         {{ __('pages.others') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('contact')" :active="request()->routeIs('contact')">
-                        {{ __('pages.contact') }}
-                    </x-nav-link>
+                    @if(Auth::check() && Auth::User()->type == "administrateur")
+                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-red-600">
+                            Dashboard
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
             <div class="flex justify-end">

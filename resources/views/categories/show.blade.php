@@ -4,24 +4,33 @@
             {{ __('pages.shop') }}
         </h2>
     </x-slot>
+    <x-shop-layout>
+        <div class="flex flex-auto justify-between">
+            <div class="border-y-2 border-black border-dashed text-4xl font-bold capitalize">{{$products->first()->category->title}}</div>
+        </div>
+        <div class="h-full mt-5">
+            <div class="md:grid lg:grid-cols-8 md:grid-cols-8 flex flex-col gap-16">
+                @foreach($products as $product)
+                    <a href="{{route('products.show', [$product->id])}}" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
+                        <!-- img -->
+                        <img class="aspect-video  object-cover object-center" src="{{ Storage::disk('s3')->temporaryUrl($product->images()->first()->url, '+2 minutes') }}" />
+                        <!-- text information -->
+                        <div class="p-4">
+                            <div class="text-lg font-medium text-slate-600 pb-2 capitalize">{{$product->name}}</div>
+                            <div class="flex justify-between">
+                                <h1 class="text-sm tracking-tight font-bold leading-6">{{$product->price}} .-</h1>
+                                <form action="{{route('products.add-to-cart', $product->id)}}" method="GET">
+                                    <button><i class="fa fa-cart-plus hover:scale-95 hover:text-blue-500 transition duration-200"></i></button>
+                                </form>
+                            </div>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="md:grid lg:grid-cols-10 md:grid-cols-6 flex flex-col gap-3">
-            @foreach($products as $product)
-                <!-- card -->
-                <a href="{{route('products.show', [$product->id])}}" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
-                    <!-- img -->
-                    <img class="aspect-video  object-cover object-center" src="{{ Storage::disk('s3')->temporaryUrl("/images/products/108/3.png", '+2 minutes') }}" />
-                    <!-- text information -->
-                    <div class="p-4">
-                        <small class="text-blue-400 text-xs">{{$product->category->name}}</small>
-                        <h1 class="text-2xl font-medium text-slate-600 pb-2">{{$product->name}}</h1>
-                        <p class="text-sm tracking-tight font-light text-slate-400 leading-6 text-ellipsis">{{$product->description}}</p>
-                    </div>
-                </a>
-            @endforeach
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+            <div class="mt-6">
+                {{$products->links()}}
             </div>
         </div>
-    </div>
+    </x-shop-layout>
 </x-app-layout>
