@@ -13,26 +13,49 @@
 
         </h2>
      <?php $__env->endSlot(); ?>
+    <?php if (isset($component)) { $__componentOriginale876579db0a5253e2455da7c65405892109487a6 = $component; } ?>
+<?php $component = $__env->getContainer()->make(App\View\Components\ShopLayout::class, [] + (isset($attributes) ? (array) $attributes->getIterator() : [])); ?>
+<?php $component->withName('shop-layout'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $constructor = (new ReflectionClass(App\View\Components\ShopLayout::class))->getConstructor()): ?>
+<?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+        <div class="flex flex-auto justify-between">
+            <div class="border-y-2 border-black border-dashed text-4xl font-bold capitalize"><?php echo e($products->first()->category->title); ?></div>
+        </div>
+        <div class="h-full mt-5">
+            <div class="md:grid lg:grid-cols-8 md:grid-cols-8 flex flex-col gap-16">
+                <?php $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                    <a href="<?php echo e(route('products.show', [$product->id])); ?>" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
+                        <!-- img -->
+                        <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->images()->first()->url, '+2 minutes')); ?>" />
+                        <!-- text information -->
+                        <div class="p-4">
+                            <div class="text-lg font-medium text-slate-600 pb-2 capitalize"><?php echo e($product->name); ?></div>
+                            <div class="flex justify-between">
+                                <h1 class="text-sm tracking-tight font-bold leading-6"><?php echo e($product->price); ?> .-</h1>
+                                <form action="<?php echo e(route('products.add-to-cart', $product->id)); ?>" method="GET">
+                                    <button><i class="fa fa-cart-plus hover:scale-95 hover:text-blue-500 transition duration-200"></i></button>
+                                </form>
+                            </div>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="md:grid lg:grid-cols-10 md:grid-cols-6 flex flex-col gap-3">
-            <?php $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                <!-- card -->
-                <a href="<?php echo e(route('products.show', [$product->id])); ?>" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
-                    <!-- img -->
-                    <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl("/images/products/108/3.png", '+2 minutes')); ?>" />
-                    <!-- text information -->
-                    <div class="p-4">
-                        <small class="text-blue-400 text-xs"><?php echo e($product->category->name); ?></small>
-                        <h1 class="text-2xl font-medium text-slate-600 pb-2"><?php echo e($product->name); ?></h1>
-                        <p class="text-sm tracking-tight font-light text-slate-400 leading-6 text-ellipsis"><?php echo e($product->description); ?></p>
-                    </div>
-                </a>
-            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </div>
+                    </a>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            </div>
+            <div class="mt-6">
+                <?php echo e($products->links()); ?>
+
             </div>
         </div>
-    </div>
+     <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginale876579db0a5253e2455da7c65405892109487a6)): ?>
+<?php $component = $__componentOriginale876579db0a5253e2455da7c65405892109487a6; ?>
+<?php unset($__componentOriginale876579db0a5253e2455da7c65405892109487a6); ?>
+<?php endif; ?>
  <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__componentOriginal8e2ce59650f81721f93fef32250174d77c3531da)): ?>

@@ -16,7 +16,7 @@
         <!-- Scripts -->
         <script src="<?php echo e(asset('js/app.js')); ?>" defer></script>
     </head>
-    <body>
+    <body class="bg-blue">
         <div class="font-sans text-gray-900 antialiased">
             <?php echo e($slot); ?>
 

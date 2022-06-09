@@ -20,6 +20,9 @@ mix
     ])
     .sass('resources/sass/app.scss', 'public/css')
     .copy(
+        'node_modules/jquery/dist/jquery.slim.js', 'public/js/'
+    )
+    .copy(
         'node_modules/@fortawesome/fontawesome-free/webfonts',
         'public/webfonts'
     );

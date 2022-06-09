@@ -15,11 +15,12 @@
 
         <!-- Scripts -->
         <script src="<?php echo e(asset('js/app.js')); ?>" defer></script>
+        <script src="<?php echo e(asset('js/jquery.slim.js')); ?>"></script>
         <?php echo \Livewire\Livewire::styles(); ?>
 
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
+        <div class="flex flex-col min-h-screen bg-blue-100">
             <?php echo $__env->make('components.flash-message', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
             <?php echo $__env->make('layouts.navigation', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
             <?php echo \Livewire\Livewire::scripts(); ?>
@@ -34,10 +35,11 @@
             </header>
 
             <!-- Page Content -->
-            <main>
+            <main class="grow">
                 <?php echo e($slot); ?>
 
             </main>
+            <?php echo $__env->make('components.footer', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
         </div>
     </body>
 </html>
