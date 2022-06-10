@@ -15,7 +15,7 @@ class FakeCategories extends Seeder
 
         foreach (range(1,10) as $index) {
             DB::table('categories')->insert([
-                'name' => $faker->word(),
+                'title' => $faker->word(),
                 'description' => $faker->text()
             ]);
         }
