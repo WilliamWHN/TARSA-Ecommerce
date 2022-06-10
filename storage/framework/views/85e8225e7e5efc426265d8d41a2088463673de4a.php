@@ -30,7 +30,7 @@
                 <?php $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <a href="<?php echo e(route('products.show', [$product->id])); ?>" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
                         <!-- img -->
-                        <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getUrl(), '+2 minutes')); ?>" />
+                        <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes')); ?>" />
                         <!-- text information -->
                         <div class="p-4">
                             <h1 class="text-2xl font-medium text-slate-600 pb-2 capitalize"><?php echo e($product->name); ?></h1>

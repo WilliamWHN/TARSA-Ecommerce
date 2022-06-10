@@ -6,14 +6,14 @@
     </x-slot>
     <x-shop-layout>
         <div class="flex flex-auto justify-between">
-            <div class="border-y-2 border-black border-dashed text-4xl font-bold">{{__('shop.new_products')}}</div>
+            <div class="border-b-2 border-black border-dashed text-4xl font-bold">{{__('shop.new_products')}}</div>
         </div>
         <div class="h-full mt-5">
             <div class="md:grid lg:grid-cols-7 md:grid-cols-7 flex flex-col gap-16">
                 @foreach($products as $product)
                     <a href="{{route('products.show', [$product->id])}}" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
                         <!-- img -->
-                        <img class="aspect-video  object-cover object-center" src="{{ Storage::disk('s3')->temporaryUrl($product->images()->first()->url, '+2 minutes') }}" />
+                        <img class="aspect-video  object-cover object-center" src="{{ Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes') }}" />
                         <!-- text information -->
                         <div class="p-4">
                             <h1 class="text-2xl font-medium text-slate-600 pb-2 capitalize">{{$product->name}}</h1>

@@ -8,19 +8,19 @@
                 <thead class="border-b">
                 <tr class="bg-gray-50 dark:bg-gray-800 dark:text-gray-100">
                     <th wire:click="sortBy('firstname')" class="px-5 py-3 text-sm font-medium uppercase hover:cursor-pointer">
-                        Category
+                        Firstname
                         @include('components.sort-icon', ['field' => 'firstname'])
                     </th>
                     <th wire:click="sortBy('lastname')" class="px-5 py-3 text-sm font-medium uppercase hover:cursor-pointer">
-                        Description
+                        Name
                         @include('components.sort-icon', ['field' => 'lastname'])
                     </th>
                     <th wire:click="sortBy('email')" class="px-5 py-3 text-sm font-medium uppercase hover:cursor-pointer">
-                        Description
+                        Email
                         @include('components.sort-icon', ['field' => 'email'])
                     </th>
                     <th wire:click="sortBy('type')" class="px-5 py-3 text-sm font-medium uppercase hover:cursor-pointer">
-                        Description
+                        Type
                         @include('components.sort-icon', ['field' => 'type'])
                     </th>
                     <th class="px-5 py-3 text-sm font-medium uppercase"></th>

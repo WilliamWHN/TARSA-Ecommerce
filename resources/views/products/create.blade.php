@@ -4,8 +4,6 @@
             Create
         </h2>
     </x-slot>
-        <!-- Validation Errors -->
-        <x-auth-validation-errors class="mb-4" :errors="$errors" />
     <div class="py-12">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data">

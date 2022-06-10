@@ -24,8 +24,8 @@
                                         </button>
                                     </div>
                                 </div>
-                                <?php $total = 0 ?>
                                 @if(session('cart'))
+                                <?php $total = 0 ?>
                                     @foreach(session('cart') as $id => $details)
                                         <?php $total += $details['price'] * $details['quantity'] ?>
                                         <div class="mt-8">
@@ -63,17 +63,18 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    @endforeach
-                                @endif
+                            @endforeach
                             </div>
-
                             <div class="border-t border-gray-200 py-6 px-4 sm:px-6">
                                 <div class="flex justify-between text-base font-medium text-gray-900">
                                     <p> {{__('cart.total')}}</p>
                                     <p>{{$total}}.-</p>
                                 </div>
                                 <div class="mt-6">
-                                    <a href="#" class="flex items-center justify-center rounded-md border border-transparent bg-black px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700"> {{__('cart.checkout')}}</a>
+                                    <form action="{{route('orders.store')}}" method="POST">
+                                        @csrf
+                                        <button class="w-full rounded-md border border-transparent bg-black px-6 py-3 text-base font-medium text-white text-center shadow-sm hover:bg-indigo-700"> {{__('cart.checkout')}}</button>
+                                    </form>
                                 </div>
                                 <div class="mt-6 flex justify-center text-center text-sm text-gray-500">
                                     <p>
@@ -82,6 +83,9 @@
                                     </p>
                                 </div>
                             </div>
+                            @else
+                                <div class="mt-6 bg-yellow-200 py-6 px-2 text-lg rounded">{{__('cart.empty')}}</div>
+                            @endif
                         </div>
                     </div>
                 </div>

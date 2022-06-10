@@ -12,7 +12,6 @@
                 <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10" @click.outside="$wire.toggleShow()">
                     <div class="pointer-events-auto w-screen max-w-md">
                         <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
-
                             <div class="flex-1 overflow-y-auto py-6 px-4 sm:px-6">
                                 <div class="flex items-start justify-between">
                                     <h2 class="text-lg font-medium text-gray-900" id="slide-over-title"><?php echo e(__('pages.cart')); ?></h2>
@@ -64,9 +63,8 @@
                                                 </ul>
                                             </div>
                                         </div>
-
-                            </div>
                             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                            </div>
                             <div class="border-t border-gray-200 py-6 px-4 sm:px-6">
                                 <div class="flex justify-between text-base font-medium text-gray-900">
                                     <p> <?php echo e(__('cart.total')); ?></p>

@@ -5,11 +5,11 @@
         </h2>
     </x-slot>
     <div class="flex flex-col justify-between">
-        <div class="container px-5 py-24 flex mx-auto">
-            <div class="lg:w-4/5 mx-auto flex flex-wrap">
-                <div class="flex items-center flex-col">
-                    <img id="currentImage" alt="ecommerce" class="lg:w-1/2 w-full lg:h-auto h-64 object-cover object-center rounded" src="{{ Storage::disk('s3')->temporaryUrl($product->images->first()->url, '+2 minutes') }}">
-                    <div id="thumbnails" class="flex mt-6 items-center gap-3 flex-start grid grid-cols-6 xs:grid-cols-2">
+        <div class="container px-5 py-24 flex xs:flex-col mx-auto">
+            <div class="lg:w-4/5 justify-center flex">
+                <div class="flex flex-col">
+                    <img id="currentImage"  class="h-96 w-96 object-cover object-center rounded" src="{{ Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes') }}">
+                    <div id="thumbnails" class="flex mt-6 items-center gap-3 flex-start grid grid-cols-5 xs:grid-cols-2">
                         @if($product->images->count() > 1)
                         @foreach($product->images as $key => $image)
                             <img alt="ecommerce" class="h-16 w-16 object-cover object-center rounded hover:cursor-pointer hover:scale-105 transition duration-200" src="{{ Storage::disk('s3')->temporaryUrl($image->url, '+10 minutes') }}">
@@ -18,11 +18,11 @@
                     </div>
                 </div>
             </div>
-            <div class="lg:w-1/2 w-full lg:pl-10 lg:py-6 mt-6 lg:mt-0">
+            <div class=" w-full lg:pl-10 lg:py-6 mt-6 lg:mt-0">
                 <h1 class="text-gray-900 text-3xl title-font font-medium mb-1 capitalize">{{$product->name}}</h1>
                 <a href="{{route('categories.show', $product->category_id)}}" class="text-sm title-font text-gray-500 tracking-widest capitalize">{{$product->category->title}}</a>
                 <p class="leading-relaxed">{{$product->description}}</p>
-                <div class="flex mt-6 items-center pb-5 border-b-2 border-gray-100 mb-5">
+                <div class="flex mt-6 items-center pb-5 border-b-2 border-black mb-5">
 
                 </div>
                 <div class="flex">
@@ -31,13 +31,13 @@
                 </div>
             </div>
         </div>
-        <div class="px-96 py-12 flex flex-col mx-auto bg-gray-100">
+        <div class="px-96  py-12 flex flex-col bg-gray-100">
             <h1 class="text-2xl text-black mb-6">You might also like...</h1>
             <div class="md:grid lg:grid-cols-8 md:grid-cols-8 flex flex-col gap-16">
                 @foreach($products as $product)
                     <a href="{{route('products.show', [$product->id])}}" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
                         <!-- img -->
-                        <img class="aspect-video  object-cover object-center" src="{{ Storage::disk('s3')->temporaryUrl($product->images()->first()->url, '+2 minutes') }}" />
+                        <img class="aspect-video  object-cover object-center" src="{{ Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes') }}" />
                         <!-- text information -->
                         <div class="p-4">
                             <div class="text-lg font-medium text-slate-600 pb-2 capitalize">{{$product->name}}</div>
@@ -47,7 +47,6 @@
                                     <button><i class="fa fa-cart-plus hover:scale-95 hover:text-blue-500 transition duration-200"></i></button>
                                 </form>
                             </div>
-
                         </div>
                     </a>
                 @endforeach
