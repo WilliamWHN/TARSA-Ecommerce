@@ -13,7 +13,6 @@ class CategoryController extends Controller
         return view('categories.index');
     }
 
-
     public function show($id){
         $products = Product::where('category_id', $id)->paginate(12);
         return view('categories.show')->with('products', $products);
@@ -33,6 +32,11 @@ class CategoryController extends Controller
 
     public function update(Request $request)
     {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string', 'max:255'],
+        ]);
+
         $category = Category::find($request->id);
         $category->title = $request->name;
         $category->description = $request->description;
@@ -41,11 +45,18 @@ class CategoryController extends Controller
         return redirect()->route('categories.index')->with('success', 'Category successfully modified');
     }
 
-    public function create(){
+    public function create()
+    {
         return view('categories.create');
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string', 'max:255'],
+        ]);
+
         $category = new Category();
         $category->title = $request->name;
         $category->description = $request->description;

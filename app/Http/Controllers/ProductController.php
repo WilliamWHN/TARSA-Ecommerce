@@ -25,7 +25,7 @@ class ProductController extends Controller
     public function show($id)
     {
         $product = Product::find($id);
-        $products = Product::where('category_id', '=', $product->category_id)->inRandomOrder()->limit(4)->get();
+        $products = Product::where('category_id', '=', $product->category_id)->where('id', '!=', $product->id)->inRandomOrder()->limit(4)->get();
         return view('products.show')->with([
             'product' => $product,
             'products' => $products
@@ -53,6 +53,14 @@ class ProductController extends Controller
 
     public function update(Request $request)
     {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'int', 'min:1' ],
+            'stock' => ['required', 'int', 'min:1' ],
+            'category_id' => ['required', 'int', 'exists:App\Models\Category,id' ],
+        ]);
+
         $product = Product::find($request->id);
         $product->name = $request->name;
         $product->description = $request->description;
@@ -68,6 +76,19 @@ class ProductController extends Controller
     public function store(Request $request)
     {
 
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'int', 'min:1' ],
+            'stock' => ['required', 'int', 'min:1' ],
+            'category_id' => ['required', 'int', 'exists:App\Models\Category,id' ],
+            'images' => 'required',
+            'images.*' => "mimes:jpg,png,jpeg|max:20000"
+        ]);
+
+        $input_data = $request->all();
+
+
         //new product
         $product = new Product();
         $product->name = $request->name;
@@ -77,7 +98,9 @@ class ProductController extends Controller
         $product->category_id = $request->category_id;
         $product->save();
 
+
         foreach ($request->file('images') as $key => $image) {
+
 
             $s3filePath = '/images/products/'.$product->id.'/'.$key.'.'.$image->getClientOriginalExtension();
             Storage::put($s3filePath, file_get_contents($image));
@@ -87,6 +110,11 @@ class ProductController extends Controller
             $image->product_id = $product->id;
             $image->save();
         }
+
+
+
+
+
 
         return redirect()->back()->with('success', 'Product created successfully!');
     }
@@ -122,7 +150,7 @@ class ProductController extends Controller
             "name" => $product->name,
             "quantity" => 1,
             "price" => $product->price,
-            "photo" => $product->photo
+            "url" => $product->images()->first()->url
         ];
         session()->put('cart', $cart);
         return redirect()->back()->with('success', 'Product added to cart successfully!');
