@@ -27,7 +27,7 @@
         </div>
         <div class="h-full mt-5">
             <div class="md:grid lg:grid-cols-8 md:grid-cols-8 flex flex-col gap-16">
-                <?php if($products->count() < 0): ?>
+                <?php if($products->count() > 0): ?>
                 <?php $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <a href="<?php echo e(route('products.show', [$product->id])); ?>" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
                         <!-- img -->
@@ -41,7 +41,6 @@
                                     <button><i class="fa fa-cart-plus hover:scale-95 hover:text-blue-500 transition duration-200"></i></button>
                                 </form>
                             </div>
-
                         </div>
                     </a>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>

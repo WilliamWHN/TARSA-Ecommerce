@@ -10,7 +10,7 @@
         </div>
         <div class="h-full mt-5">
             <div class="md:grid lg:grid-cols-8 md:grid-cols-8 flex flex-col gap-16">
-                @if($products->count() < 0)
+                @if($products->count() > 0)
                 @foreach($products as $product)
                     <a href="{{route('products.show', [$product->id])}}" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
                         <!-- img -->
