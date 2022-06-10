@@ -83,7 +83,7 @@ class ProductController extends Controller
             'stock' => ['required', 'int', 'min:1' ],
             'category_id' => ['required', 'int', 'exists:App\Models\Category,id' ],
             'images' => 'required',
-            'images.*' => "mimes:jpg,png,jpeg|max:20000"
+            'images.*' => "mimes:jpg,png,jpeg|max:10240" //10MB
         ]);
 
         $input_data = $request->all();
