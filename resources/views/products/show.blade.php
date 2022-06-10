@@ -32,7 +32,7 @@
             </div>
         </div>
         <div class="px-96  py-12 flex flex-col bg-gray-100">
-            <h1 class="text-2xl text-black mb-6">You might also like...</h1>
+            <h1 class="text-2xl text-black mb-6">{{__('product.related')}}</h1>
             <div class="md:grid lg:grid-cols-8 md:grid-cols-8 flex flex-col gap-16">
                 @foreach($products as $product)
                     <a href="{{route('products.show', [$product->id])}}" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
