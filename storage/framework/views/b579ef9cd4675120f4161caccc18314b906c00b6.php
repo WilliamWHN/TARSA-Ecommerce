@@ -6,22 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="<?php echo e(route('home')); ?>">
-                        <?php if (isset($component)) { $__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4 = $component; } ?>
-<?php $component = $__env->getContainer()->make(Illuminate\View\AnonymousComponent::class, ['view' => 'components.application-logo','data' => ['class' => 'block h-10 w-auto fill-current text-gray-600']] + (isset($attributes) ? (array) $attributes->getIterator() : [])); ?>
-<?php $component->withName('application-logo'); ?>
-<?php if ($component->shouldRender()): ?>
-<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
-<?php if (isset($attributes) && $constructor = (new ReflectionClass(Illuminate\View\AnonymousComponent::class))->getConstructor()): ?>
-<?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
-<?php endif; ?>
-<?php $component->withAttributes(['class' => 'block h-10 w-auto fill-current text-gray-600']); ?>
-<?php echo $__env->renderComponent(); ?>
-<?php endif; ?>
-<?php if (isset($__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4)): ?>
-<?php $component = $__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4; ?>
-<?php unset($__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4); ?>
-<?php endif; ?>
-                    </a>
+                        <img src="<?php echo e(asset('images/logo.png')); ?>" class="h-20"/>                    </a>
                 </div>
 
                 <!-- Navigation Links -->
@@ -220,15 +205,15 @@
             <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('cart', [])->html();
-} elseif ($_instance->childHasBeenRendered('gqfutiW')) {
-    $componentId = $_instance->getRenderedChildComponentId('gqfutiW');
-    $componentTag = $_instance->getRenderedChildComponentTagName('gqfutiW');
+} elseif ($_instance->childHasBeenRendered('86ie8Sd')) {
+    $componentId = $_instance->getRenderedChildComponentId('86ie8Sd');
+    $componentTag = $_instance->getRenderedChildComponentTagName('86ie8Sd');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('gqfutiW');
+    $_instance->preserveRenderedChild('86ie8Sd');
 } else {
     $response = \Livewire\Livewire::mount('cart', []);
     $html = $response->html();
-    $_instance->logRenderedChild('gqfutiW', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('86ie8Sd', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?>

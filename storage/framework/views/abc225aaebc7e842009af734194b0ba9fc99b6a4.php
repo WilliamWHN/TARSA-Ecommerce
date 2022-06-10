@@ -17,7 +17,7 @@
         <div class="container px-5 py-24 flex xs:flex-col mx-auto">
             <div class="lg:w-4/5 justify-center flex">
                 <div class="flex flex-col">
-                    <img id="currentImage"  class="h-96 w-96 object-cover object-center rounded" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getUrl(), '+2 minutes')); ?>">
+                    <img id="currentImage"  class="h-96 w-96 object-cover object-center rounded" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes')); ?>">
                     <div id="thumbnails" class="flex mt-6 items-center gap-3 flex-start grid grid-cols-5 xs:grid-cols-2">
                         <?php if($product->images->count() > 1): ?>
                         <?php $__currentLoopData = $product->images; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $image): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
@@ -41,12 +41,12 @@
             </div>
         </div>
         <div class="px-96  py-12 flex flex-col bg-gray-100">
-            <h1 class="text-2xl text-black mb-6">You might also like...</h1>
+            <h1 class="text-2xl text-black mb-6"><?php echo e(__('product.related')); ?></h1>
             <div class="md:grid lg:grid-cols-8 md:grid-cols-8 flex flex-col gap-16">
                 <?php $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <a href="<?php echo e(route('products.show', [$product->id])); ?>" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
                         <!-- img -->
-                        <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getUrl(), '+2 minutes')); ?>" />
+                        <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes')); ?>" />
                         <!-- text information -->
                         <div class="p-4">
                             <div class="text-lg font-medium text-slate-600 pb-2 capitalize"><?php echo e($product->name); ?></div>
