@@ -29,7 +29,7 @@ class User extends Authenticatable
 	public function addresses()
 	{
 		return $this->belongsToMany(Address::class)
-					->withPivot('isBilling', 'isPayment');
+					->withPivot('isBilling', 'isDelivery');
 	}
 
 	public function orders()
@@ -44,5 +44,25 @@ class User extends Authenticatable
             ->Orwhere('lastname', 'like', '%'.$val.'%')
             ->Orwhere('email', 'like', '%'.$val.'%')
             ->Orwhere('type', 'like', '%'.$val.'%');
+    }
+
+    public function getDeliveryAddress()
+    {
+        if($this->addresses()->exists()){
+            foreach ($this->addresses()->get() as $address){
+                if($address->pivot->isDelivery){return $address;}
+            }
+        }
+        return false;
+    }
+
+    public function getBillingAddress()
+    {
+        if($this->addresses()->exists()){
+            foreach ($this->addresses()->get() as $address){
+                if($address->pivot->isBilling){return $address;}
+            }
+        }
+        return false;
     }
 }

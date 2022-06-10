@@ -49,4 +49,10 @@ class Product extends Model
                 $q->where('title', 'like', '%' . $val . '%');
             });
     }
+
+    public function getImageUrl()
+    {
+        return $this->images()->first()->url;
+    }
+
 }
