@@ -14,8 +14,12 @@ class CategoryController extends Controller
     }
 
     public function show($id){
-        $products = Product::where('category_id', $id)->paginate(12);
-        return view('categories.show')->with('products', $products);
+        $category = Category::find($id);
+        $products = $category->products()->paginate(12);
+        return view('categories.show', [
+            'products' => $products,
+            'category' => $category,
+        ]);
     }
 
     public function edit($id)
