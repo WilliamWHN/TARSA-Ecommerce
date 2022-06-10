@@ -9,4 +9,6 @@ return [
     'cart' => "Panier d'achats",
     'create.product' => "Ajouter un produit",
     'create.category' => "Ajouter une catégorie",
+    'create.address' => 'Création des adresses',
+    'profile' => 'Profil'
 ];
