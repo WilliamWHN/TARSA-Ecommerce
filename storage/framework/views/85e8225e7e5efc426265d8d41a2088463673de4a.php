@@ -23,14 +23,14 @@
 <?php endif; ?>
 <?php $component->withAttributes([]); ?>
         <div class="flex flex-auto justify-between">
-            <div class="border-y-2 border-black border-dashed text-4xl font-bold"><?php echo e(__('shop.new_products')); ?></div>
+            <div class="border-b-2 border-black border-dashed text-4xl font-bold"><?php echo e(__('shop.new_products')); ?></div>
         </div>
         <div class="h-full mt-5">
             <div class="md:grid lg:grid-cols-7 md:grid-cols-7 flex flex-col gap-16">
                 <?php $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <a href="<?php echo e(route('products.show', [$product->id])); ?>" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
                         <!-- img -->
-                        <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->images()->first()->url, '+2 minutes')); ?>" />
+                        <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getUrl(), '+2 minutes')); ?>" />
                         <!-- text information -->
                         <div class="p-4">
                             <h1 class="text-2xl font-medium text-slate-600 pb-2 capitalize"><?php echo e($product->name); ?></h1>

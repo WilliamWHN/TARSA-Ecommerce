@@ -12,6 +12,7 @@
                 <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10" @click.outside="$wire.toggleShow()">
                     <div class="pointer-events-auto w-screen max-w-md">
                         <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
+
                             <div class="flex-1 overflow-y-auto py-6 px-4 sm:px-6">
                                 <div class="flex items-start justify-between">
                                     <h2 class="text-lg font-medium text-gray-900" id="slide-over-title"><?php echo e(__('pages.cart')); ?></h2>
@@ -24,8 +25,8 @@
                                         </button>
                                     </div>
                                 </div>
-                                <?php $total = 0 ?>
                                 <?php if(session('cart')): ?>
+                                <?php $total = 0 ?>
                                     <?php $__currentLoopData = session('cart'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $id => $details): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                         <?php $total += $details['price'] * $details['quantity'] ?>
                                         <div class="mt-8">
@@ -63,17 +64,19 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                                <?php endif; ?>
-                            </div>
 
+                            </div>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                             <div class="border-t border-gray-200 py-6 px-4 sm:px-6">
                                 <div class="flex justify-between text-base font-medium text-gray-900">
                                     <p> <?php echo e(__('cart.total')); ?></p>
                                     <p><?php echo e($total); ?>.-</p>
                                 </div>
                                 <div class="mt-6">
-                                    <a href="#" class="flex items-center justify-center rounded-md border border-transparent bg-black px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700"> <?php echo e(__('cart.checkout')); ?></a>
+                                    <form action="<?php echo e(route('orders.store')); ?>" method="POST">
+                                        <?php echo csrf_field(); ?>
+                                        <button class="w-full rounded-md border border-transparent bg-black px-6 py-3 text-base font-medium text-white text-center shadow-sm hover:bg-indigo-700"> <?php echo e(__('cart.checkout')); ?></button>
+                                    </form>
                                 </div>
                                 <div class="mt-6 flex justify-center text-center text-sm text-gray-500">
                                     <p>
@@ -82,6 +85,9 @@
                                     </p>
                                 </div>
                             </div>
+                            <?php else: ?>
+                                <div class="mt-6 bg-yellow-200 py-6 px-2 text-lg rounded"><?php echo e(__('cart.empty')); ?></div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

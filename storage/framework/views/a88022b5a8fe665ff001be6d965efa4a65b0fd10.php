@@ -8,19 +8,19 @@
                 <thead class="border-b">
                 <tr class="bg-gray-50 dark:bg-gray-800 dark:text-gray-100">
                     <th wire:click="sortBy('firstname')" class="px-5 py-3 text-sm font-medium uppercase hover:cursor-pointer">
-                        Category
+                        Firstname
                         <?php echo $__env->make('components.sort-icon', ['field' => 'firstname'], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
                     </th>
                     <th wire:click="sortBy('lastname')" class="px-5 py-3 text-sm font-medium uppercase hover:cursor-pointer">
-                        Description
+                        Name
                         <?php echo $__env->make('components.sort-icon', ['field' => 'lastname'], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
                     </th>
                     <th wire:click="sortBy('email')" class="px-5 py-3 text-sm font-medium uppercase hover:cursor-pointer">
-                        Description
+                        Email
                         <?php echo $__env->make('components.sort-icon', ['field' => 'email'], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
                     </th>
                     <th wire:click="sortBy('type')" class="px-5 py-3 text-sm font-medium uppercase hover:cursor-pointer">
-                        Description
+                        Type
                         <?php echo $__env->make('components.sort-icon', ['field' => 'type'], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
                     </th>
                     <th class="px-5 py-3 text-sm font-medium uppercase"></th>

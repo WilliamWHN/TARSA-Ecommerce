@@ -8,5 +8,12 @@
       <jdbc-url>jdbc:mysql://localhost:3306/tarsa</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
+    <data-source source="LOCAL" name="d5qugpekalfj6n@ec2-54-75-184-144.eu-west-1.compute.amazonaws.com" uuid="2a09ef04-318e-4175-8e3c-19ffd5b7fd9f">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://ec2-54-75-184-144.eu-west-1.compute.amazonaws.com:5432/d5qugpekalfj6n</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
   </component>
 </project>
