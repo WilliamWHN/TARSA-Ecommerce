@@ -42,13 +42,17 @@ Route::group(
         Route::resource('addresses', 'App\Http\Controllers\AddressController')->register();
         Route::resource('orders', 'App\Http\Controllers\OrderController')->register();
         Route::resource('addresses', 'App\Http\Controllers\AddressController')->register();
+        Route::get('/users/{id}', 'App\Http\Controllers\UserController@show')->name('users.show');
+        Route::PATCH('/users/', 'App\Http\Controllers\UserController@update')->name('users.update');
+        Route::get('/users/{id}/reset-password', 'App\Http\Controllers\UserController@resetPassword')->name('users.reset-password');
+        Route::PATCH('/users/update-password', 'App\Http\Controllers\UserController@updatePassword')->name('users.password-update');
     });
 
     //Only administrators can access to these routes
     Route::group(['middleware' => ['admin']], function (){
         Route::resource('products', 'App\Http\Controllers\ProductController')->except(['show'])->register();
         Route::resource('categories', 'App\Http\Controllers\CategoryController')->register();
-        Route::resource('users', 'App\Http\Controllers\UserController')->register();
+        Route::resource('users', 'App\Http\Controllers\UserController')->except(['show', 'update'])->register();
         Route::get('/dashboard', function (){
             return view('admin.index');
         })->name('dashboard');
