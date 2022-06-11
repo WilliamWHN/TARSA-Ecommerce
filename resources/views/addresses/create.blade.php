@@ -48,9 +48,9 @@
 
                         <div class="flex justify-between align-baseline">
                             <h1 class="text-xl text-black mb-3">{{__('address.billing')}}</h1>
-                            <div class="flex">
-                                <h1 class="text-xl text-black mb-3">{{__('address.same_address')}}:</h1>
-                                <x-input type="checkbox" x-on:change="open = ! open"></x-input>
+                            <div class="flex items-baseline">
+                                <label for="same_address" class="text-xl text-black mb-3 mr-3">{{__('address.same_address')}}:</label>
+                                <x-input id="same_address" type="checkbox" x-on:change="open = ! open"></x-input>
                             </div>
                         </div>
                         <template x-if="open">

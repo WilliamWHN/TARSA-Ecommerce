@@ -3,3 +3,19 @@
 @import 'tailwindcss/utilities';
 
 [x-cloak] { display: none !important; }
+
+
+.fa-stack[data-count]:after{
+    position:absolute;
+    right:0%;
+    top:1%;
+    content: attr(data-count);
+    font-size:70%;
+    padding:.10em;
+    border-radius:50%;
+    line-height:.8em;
+    color:cadetblue;
+    text-align:center;
+    min-width: 1em;
+    font-weight:bold;
+}

@@ -18,10 +18,10 @@
             <div class="w-3/5 justify-center flex">
                 <div class="flex flex-col">
                     <img id="currentImage"  class="h-96 w-96 object-cover object-center rounded" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes')); ?>">
-                    <div id="thumbnails" class="flex mt-6 items-center gap-3 flex-start grid grid-cols-5 xs:grid-cols-2">
+                    <div class="flex mt-6 items-center gap-3 flex-start grid grid-cols-5 xs:grid-cols-2">
                         <?php if($product->images->count() > 1): ?>
                         <?php $__currentLoopData = $product->images; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $image): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <img alt="ecommerce" class="h-16 w-16 object-cover object-center rounded hover:cursor-pointer hover:scale-105 transition duration-200" src="<?php echo e(Storage::disk('s3')->temporaryUrl($image->url, '+10 minutes')); ?>">
+                            <img id="thumbnails" alt="ecommerce" class="h-16 w-16 object-cover object-center rounded hover:cursor-pointer hover:scale-105 transition duration-200" src="<?php echo e(Storage::disk('s3')->temporaryUrl($image->url, '+10 minutes')); ?>">
                         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                         <?php endif; ?>
                     </div>

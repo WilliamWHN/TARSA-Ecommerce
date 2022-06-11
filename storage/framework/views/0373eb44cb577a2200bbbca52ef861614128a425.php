@@ -197,17 +197,17 @@
 
                         <div class="flex justify-between align-baseline">
                             <h1 class="text-xl text-black mb-3"><?php echo e(__('address.billing')); ?></h1>
-                            <div class="flex">
-                                <h1 class="text-xl text-black mb-3"><?php echo e(__('address.same_address')); ?>:</h1>
+                            <div class="flex items-baseline">
+                                <label for="same_address" class="text-xl text-black mb-3 mr-3"><?php echo e(__('address.same_address')); ?>:</label>
                                 <?php if (isset($component)) { $__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4 = $component; } ?>
-<?php $component = $__env->getContainer()->make(Illuminate\View\AnonymousComponent::class, ['view' => 'components.input','data' => ['type' => 'checkbox','xOn:change' => 'open = ! open']] + (isset($attributes) ? (array) $attributes->getIterator() : [])); ?>
+<?php $component = $__env->getContainer()->make(Illuminate\View\AnonymousComponent::class, ['view' => 'components.input','data' => ['id' => 'same_address','type' => 'checkbox','xOn:change' => 'open = ! open']] + (isset($attributes) ? (array) $attributes->getIterator() : [])); ?>
 <?php $component->withName('input'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $constructor = (new ReflectionClass(Illuminate\View\AnonymousComponent::class))->getConstructor()): ?>
 <?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['type' => 'checkbox','x-on:change' => 'open = ! open']); ?> <?php echo $__env->renderComponent(); ?>
+<?php $component->withAttributes(['id' => 'same_address','type' => 'checkbox','x-on:change' => 'open = ! open']); ?> <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4)): ?>
 <?php $component = $__componentOriginalc254754b9d5db91d5165876f9d051922ca0066f4; ?>

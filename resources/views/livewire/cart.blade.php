@@ -1,7 +1,10 @@
 <div class="hidden sm:flex sm:items-center sm:ml-6">
     <!-- Cart Icon-->
     <button wire:click="toggleShow" class="hover:cursor-pointer">
-        <i class="fa fa-cart-shopping"></i>
+        <span class="fa-stack fa has-badge" data-count="{{session('cart') ? count(session('cart')) : ''}}">
+            <i class="fa fa-circle fa-inverse fa-stack-3x"></i>
+            <i data-count="2" class="fa fa-cart-shopping fa-stack-1x"></i>
+        </span>
     </button>
     @if($show)
     <div class="relative z-10" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
@@ -32,27 +35,25 @@
                                             <div class="flow-root">
                                                 <ul role="list" class="-my-6 divide-y divide-gray-200">
                                                     <li class="flex py-6">
-                                                        <div class="flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                                            <img class="h-24 w-24 object-cover" src="{{ Storage::disk('s3')->temporaryUrl($details['url'], '+2 minutes') }}">
+                                                        <div class="w-1/3 flex-shrink-0 rounded-md">
+                                                            <a class="hover:cursor-pointer" href="{{route('products.show', $id)}}"><img class="h-24 w-24 object-cover border border-gray-200" src="{{ Storage::disk('s3')->temporaryUrl($details['url'], '+2 minutes') }}"></a>
                                                         </div>
 
-                                                        <div class="ml-4 flex flex-1 flex-col">
-                                                            <div>
+                                                        <div class="w-2/3 ml-4 flex justify-end flex-col">
+                                                            <div class="min-w-0">
                                                                 <div class="flex justify-between text-base font-medium text-gray-900">
-                                                                    <h3>
-                                                                        <a href="#">{{$details['name']}}</a>
-                                                                    </h3>
-                                                                    <p class="ml-4">{{$details['price'] * $details['quantity']}}.-</p>
+                                                                    <a class="capitalize break-all" href="{{route('products.show', $id)}}">{{$details['name']}}</a>
                                                                 </div>
                                                             </div>
+                                                            <div class="justify-end text-right">
+                                                            </div>
                                                             <div class="flex flex-1 items-end justify-between text-sm">
-                                                                <p class="text-gray-500">{{ __('cart.quantity') }}</p>
                                                                 <div class="flex">
                                                                     <button wire:click="decrementQuantity({{$id}})"><i class="fa fa-minus-square"></i></button>
                                                                     <p class="text-gray-500 pl-3 pr-3">{{$details['quantity']}}</p>
                                                                     <button wire:click="incrementQuantity({{$id}})"><i class="fa fa-plus-square"></i></button>
                                                                 </div>
-
+                                                                <p class="ml-4">{{$details['price'] * $details['quantity']}}.-</p>
                                                                 <button x-data="{trashOpen: false}" wire:click="delete({{$id}})" class="flex hover:cursor-pointer mb-1"  @mouseover.away = "trashOpen = false">
                                                                     <i class="fa fa-trash-can"  @mouseover="trashOpen = true" :class="{'hidden': trashOpen}"></i>
                                                                     <i class="fa fa-trash-arrow-up" :class="{'hidden': !trashOpen}"></i>

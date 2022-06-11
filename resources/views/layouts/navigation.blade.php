@@ -14,7 +14,7 @@
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                         {{ __('pages.home') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('shop')" :active="request()->routeIs('products.index')">
+                    <x-nav-link :href="route('shop')" :active="request()->routeIs('shop') | request()->routeIs('categories.show') ? true : false">
                         {{ __('pages.shop') }}
                     </x-nav-link>
                     <x-nav-link :href="route('about')" :active="request()->routeIs('about')">

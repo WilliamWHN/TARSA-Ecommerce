@@ -9,10 +9,10 @@
             <div class="w-3/5 justify-center flex">
                 <div class="flex flex-col">
                     <img id="currentImage"  class="h-96 w-96 object-cover object-center rounded" src="{{ Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes') }}">
-                    <div id="thumbnails" class="flex mt-6 items-center gap-3 flex-start grid grid-cols-5 xs:grid-cols-2">
+                    <div class="flex mt-6 items-center gap-3 flex-start grid grid-cols-5 xs:grid-cols-2">
                         @if($product->images->count() > 1)
                         @foreach($product->images as $key => $image)
-                            <img alt="ecommerce" class="h-16 w-16 object-cover object-center rounded hover:cursor-pointer hover:scale-105 transition duration-200" src="{{ Storage::disk('s3')->temporaryUrl($image->url, '+10 minutes') }}">
+                            <img id="thumbnails" alt="ecommerce" class="h-16 w-16 object-cover object-center rounded hover:cursor-pointer hover:scale-105 transition duration-200" src="{{ Storage::disk('s3')->temporaryUrl($image->url, '+10 minutes') }}">
                         @endforeach
                         @endif
                     </div>
