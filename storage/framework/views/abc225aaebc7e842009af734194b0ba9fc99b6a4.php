@@ -15,7 +15,7 @@
      <?php $__env->endSlot(); ?>
     <div class="flex flex-col justify-between">
         <div class="container px-5 py-24 flex xs:flex-col mx-auto">
-            <div class="lg:w-4/5 justify-center flex">
+            <div class="w-3/5 justify-center flex">
                 <div class="flex flex-col">
                     <img id="currentImage"  class="h-96 w-96 object-cover object-center rounded" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes')); ?>">
                     <div id="thumbnails" class="flex mt-6 items-center gap-3 flex-start grid grid-cols-5 xs:grid-cols-2">
@@ -27,8 +27,8 @@
                     </div>
                 </div>
             </div>
-            <div class=" w-full lg:pl-10 lg:py-6 mt-6 lg:mt-0">
-                <h1 class="text-gray-900 text-3xl title-font font-medium mb-1 capitalize"><?php echo e($product->name); ?></h1>
+            <div class="w-2/5 lg:pl-10 lg:py-6 mt-6 lg:mt-0">
+                <h1 class="text-gray-900 text-3xl title-font font-medium mb-1 break-words capitalize"><?php echo e($product->name); ?></h1>
                 <a href="<?php echo e(route('categories.show', $product->category_id)); ?>" class="text-sm title-font text-gray-500 tracking-widest capitalize"><?php echo e($product->category->title); ?></a>
                 <p class="leading-relaxed"><?php echo e($product->description); ?></p>
                 <div class="flex mt-6 items-center pb-5 border-b-2 border-black mb-5">
@@ -44,12 +44,12 @@
             <h1 class="text-2xl text-black mb-6"><?php echo e(__('product.related')); ?></h1>
             <div class="md:grid lg:grid-cols-8 md:grid-cols-8 flex flex-col gap-16">
                 <?php $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <a href="<?php echo e(route('products.show', [$product->id])); ?>" class="mx-auto md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200">
+                    <a href="<?php echo e(route('products.show', [$product->id])); ?>" class="md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200 min-w-0">
                         <!-- img -->
                         <img class="aspect-video  object-cover object-center" src="<?php echo e(Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes')); ?>" />
                         <!-- text information -->
                         <div class="p-4">
-                            <div class="text-lg font-medium text-slate-600 pb-2 capitalize"><?php echo e($product->name); ?></div>
+                            <div class="text-lg font-medium text-slate-600 pb-2 truncate capitalize"><?php echo e($product->name); ?></div>
                             <div class="flex justify-between">
                                 <h1 class="text-sm tracking-tight font-bold leading-6"><?php echo e($product->price); ?> .-</h1>
                                 <form action="<?php echo e(route('products.add-to-cart', $product->id)); ?>" method="GET">

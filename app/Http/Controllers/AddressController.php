@@ -46,8 +46,7 @@ class AddressController extends Controller
         $user = User::find(Auth::user()->id);
 
         $address = new Address();
-        $address->fill($request->all());
-        $address->save();
+        $address->fill($request->all())->save();
 
         $address->users()->attach($user, ['isBilling' => 0, 'isDelivery' => 1]);
 

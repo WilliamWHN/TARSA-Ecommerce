@@ -40,7 +40,12 @@ class ProductController extends Controller
 
     public function destroy($id)
     {
-        Product::find($id)->delete();;
+        $product = Product::find($id);
+        foreach ($product->images as $image){
+            Storage::disk('s3')->delete($image->url);
+            $image->delete();
+        }
+        $product->delete();
         return redirect()->back()->with('success', 'Product successfully deleted');
     }
 
@@ -86,18 +91,9 @@ class ProductController extends Controller
             'images.*' => "mimes:jpg,png,jpeg|max:10240" //10MB
         ]);
 
-        $input_data = $request->all();
-
-
         //new product
         $product = new Product();
-        $product->name = $request->name;
-        $product->description = $request->description;
-        $product->price = $request->price;
-        $product->stock = $request->stock;
-        $product->category_id = $request->category_id;
-        $product->save();
-
+        $product->fill($request->all())->save();
 
         foreach ($request->file('images') as $key => $image) {
 
@@ -110,11 +106,6 @@ class ProductController extends Controller
             $image->product_id = $product->id;
             $image->save();
         }
-
-
-
-
-
 
         return redirect()->back()->with('success', 'Product created successfully!');
     }
