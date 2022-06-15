@@ -8,11 +8,11 @@
         <div class="container px-5 py-24 flex xs:flex-col mx-auto">
             <div class="w-3/5 justify-center flex">
                 <div class="flex flex-col">
-                    <img id="currentImage"  class="h-96 w-96 object-cover object-center rounded" src="{{ Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes') }}">
+                    <img id="currentImage"  class="h-96 w-96 object-cover object-center rounded" src="{{ Storage::temporaryUrl($product->getImageUrl(), '+2 minutes') }}">
                     <div class="flex mt-6 items-center gap-3 flex-start grid grid-cols-5 xs:grid-cols-2">
                         @if($product->images->count() > 1)
                         @foreach($product->images as $key => $image)
-                            <img id="thumbnails" alt="ecommerce" class="h-16 w-16 object-cover object-center rounded hover:cursor-pointer hover:scale-105 transition duration-200" src="{{ Storage::disk('s3')->temporaryUrl($image->url, '+10 minutes') }}">
+                            <img id="thumbnails" alt="ecommerce" class="h-16 w-16 object-cover object-center rounded hover:cursor-pointer hover:scale-105 transition duration-200" src="{{ Storage::temporaryUrl($image->url, '+10 minutes') }}">
                         @endforeach
                         @endif
                     </div>
@@ -37,7 +37,7 @@
                 @foreach($products as $product)
                     <a href="{{route('products.show', [$product->id])}}" class="md:col-span-2 flex flex-col justify-start bg-white shadow-xl shadow-slate-300/60 hover:scale-95 transition duration-200 min-w-0">
                         <!-- img -->
-                        <img class="aspect-video  object-cover object-center" src="{{ Storage::disk('s3')->temporaryUrl($product->getImageUrl(), '+2 minutes') }}" />
+                        <img class="aspect-video  object-cover object-center" src="{{ Storage::temporaryUrl($product->getImageUrl(), '+2 minutes') }}" />
                         <!-- text information -->
                         <div class="p-4">
                             <div class="text-lg font-medium text-slate-600 pb-2 truncate capitalize">{{$product->name}}</div>
@@ -48,7 +48,7 @@
                                 </form>
                             </div>
                         </div>
-                    </a>
+                    </a>§
                 @endforeach
             </div>
         </div>
