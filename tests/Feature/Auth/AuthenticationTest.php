@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Auth;
+namespace Auth;
 
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
@@ -15,7 +15,7 @@ class AuthenticationTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response->assertStatus(302);
     }
 
     public function test_users_can_authenticate_using_the_login_screen()

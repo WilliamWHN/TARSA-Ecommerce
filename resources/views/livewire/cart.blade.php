@@ -36,7 +36,7 @@
                                                 <ul role="list" class="-my-6 divide-y divide-gray-200">
                                                     <li class="flex py-6">
                                                         <div class="w-1/3 flex-shrink-0 rounded-md">
-                                                            <a class="hover:cursor-pointer" href="{{route('products.show', $id)}}"><img class="h-24 w-24 object-cover border border-gray-200" src="{{ Storage::disk('s3')->temporaryUrl($details['url'], '+2 minutes') }}"></a>
+                                                            <a class="hover:cursor-pointer" href="{{route('products.show', $id)}}"><img class="h-24 w-24 object-cover border border-gray-200" src="{{ Storage::temporaryUrl($details['url'], '+2 minutes') }}"></a>
                                                         </div>
 
                                                         <div class="w-2/3 ml-4 flex justify-end flex-col">

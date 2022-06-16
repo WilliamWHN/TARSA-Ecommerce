@@ -42,7 +42,7 @@ class ProductController extends Controller
     {
         $product = Product::find($id);
         foreach ($product->images as $image){
-            Storage::disk('s3')->delete($image->url);
+            Storage::delete($image->url);
             $image->delete();
         }
         $product->delete();
@@ -114,7 +114,7 @@ class ProductController extends Controller
     {
         $product = Product::find($id);
         if(!$product) {
-            abort(404);
+            return redirect()->back()->with('error', 'Product doesnt exist!');
         }
         $cart = session()->get('cart');
         // if cart is empty then this the first product
